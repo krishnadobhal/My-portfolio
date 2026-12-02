@@ -1,25 +1,13 @@
 import Navbar from "@/Component/Navbar/page";
 import Footer from "@/Component/Footer/page";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { ShaderBackground } from "@/components/ui/icey-night-shards";
-import { TechTag } from "@/components/ui/tech-tag";
+import Image from "next/image";
+import { ArrowUpRight, Star } from "lucide-react";
+import { BeachFinds } from "./beach-finds";
+import portfolioTin from "./portfolio-tin.svg";
+import { ContributionGallery } from "./contribution-gallery";
+import styles from "./gallery.module.css";
 
 export const metadata = { title: "Open Source — Krishna Dobhal" };
-
-// Liquid-marble variant of the hero shader: heavy domain warp.
-const LIQUID = {
-  seed: 2.0,
-  scale: 2.4,
-  intensity: 0.7,
-  warp: 1.3,
-  detail: 1.6,
-  blur: 0,
-  grain: 0.25,
-  contrast: 1.1,
-  brightness: -0.7,
-  vignette: 0.75,
-  drift: 0.3,
-};
 
 const REPO = "https://github.com";
 
@@ -119,61 +107,67 @@ const CONTRIBUTIONS = [
 
 export default function OpenSource() {
   return (
-    <div className="min-h-screen bg-ink text-paper">
+    <div className={styles.page}>
       <Navbar />
-      <main className="relative overflow-hidden border-b border-line">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[70vh] [mask-image:linear-gradient(to_bottom,#000_30%,transparent)]"
-        >
-          <ShaderBackground overrides={LIQUID} className="h-full w-full" />
+      <main className="relative">
+        <div aria-hidden="true" className={styles.waterBackdrop}>
+          <div className={styles.water} />
         </div>
-        <div className="relative mx-auto max-w-6xl px-6 py-20">
-          <Eyebrow>Open Source</Eyebrow>
-          <h1 className="text-display mt-6 max-w-3xl">
-            Code I&apos;ve shipped into other people&apos;s projects.
-          </h1>
-          <p className="text-body mt-8 max-w-2xl text-paper/85">
-            Ten merged pull requests, picked from 40+.{" "}
-            <a
-              href={`${REPO}/krishnadobhal/`}
-              className="text-amber hover:underline"
-            >
-              Full list on GitHub
-            </a>
-            .
-          </p>
-          <div className="mt-20">
-            {CONTRIBUTIONS.map((c, i) => (
-              <div
-                key={c.pr}
-                className="grid gap-4 border-t border-line py-10 md:grid-cols-12"
-              >
-                <div className="text-label text-amber md:col-span-1">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <div className="md:col-span-8">
-                  <h3 className="text-h1">{c.title}</h3>
-                  <p className="text-body mt-4 max-w-2xl text-paper/85">
-                    {c.description}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                    {c.tags.map((t) => (
-                      <TechTag key={t}>{t}</TechTag>
-                    ))}
-                  </div>
-                </div>
-                <a
-                  href={`${REPO}/${c.repo}/pull/${c.pr}`}
-                  className="text-nav text-paper/60 hover:text-amber md:col-span-3 md:text-right"
-                >
-                  {c.repo} #{c.pr}
-                  <br />★ {c.stars}
-                </a>
-              </div>
-            ))}
+        <ContributionGallery decorations={<BeachFinds />} intro={
+          <div className={styles.intro}>
+            <h1 className={`${styles.label} text-h3`}>Open Source</h1>
+            <p className="sr-only">
+              Code I&apos;ve shipped into other people&apos;s projects.
+            </p>
+            <div className={styles.case}>
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" srcSet={`${portfolioTin.src}#slide`} />
+                <Image src={portfolioTin} alt="" unoptimized />
+              </picture>
+            </div>
+            <div className={styles.profileNote}>
+              <p className="text-small">Ten merged pull requests, picked from 40+.</p>
+              <a className={`${styles.profileLink} text-label`} href={`${REPO}/krishnadobhal/`}>
+                Full list on GitHub <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
-        </div>
+        }>
+          {CONTRIBUTIONS.map((contribution, index) => (
+            <li className={styles.ticket} key={contribution.pr}>
+              <div className={styles.ticketSurface}>
+                <div className={styles.stub}>
+                  <span className={`${styles.number} text-h2`}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <a
+                    className={`${styles.prLink} text-label`}
+                    href={`${REPO}/${contribution.repo}/pull/${contribution.pr}`}
+                  >
+                    PR #{contribution.pr}
+                    <span className="sr-only"> on GitHub</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
+                <div className={styles.ticketBody}>
+                  <h3 className={`${styles.title} text-h3`}>{contribution.title}</h3>
+                  <p className="text-small">{contribution.description}</p>
+                  <div className={`${styles.metadata} text-small`}>
+                    <p className={styles.repo}>{contribution.repo}</p>
+                    <span className={styles.stars}>
+                      <Star size={12} aria-hidden="true" />
+                      {contribution.stars}
+                      <span className="sr-only"> repository stars</span>
+                    </span>
+                  </div>
+                  <ul className={`${styles.tags} text-small`} aria-label="Technologies" role="list">
+                    {contribution.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ContributionGallery>
       </main>
       <Footer />
     </div>

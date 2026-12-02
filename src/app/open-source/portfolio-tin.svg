@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="slide" width="420" height="294" viewBox="0 0 420 294">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      :target .peel-travel { animation: peel-open 1.8s linear both; }
+    }
+
+    @keyframes peel-open {
+      0%, 12% { transform: translateX(0); }
+      88%, 100% { transform: translateX(355px); }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="side" x2=".1" y2="1">
+      <stop stop-color="#aebbc0"/>
+      <stop offset=".78" stop-color="#8b9da6"/>
+      <stop offset=".91" stop-color="#b2bec4"/>
+      <stop offset="1" stop-color="#738791"/>
+    </linearGradient>
+    <linearGradient id="side-light" x2="1" y2="0">
+      <stop stop-color="#354b58" stop-opacity=".45"/>
+      <stop offset=".11" stop-color="#e1eef0" stop-opacity=".32"/>
+      <stop offset=".57" stop-color="#e1eef0" stop-opacity=".08"/>
+      <stop offset=".87" stop-color="#4a626e" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#354b58" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".88" y2="1">
+      <stop stop-color="#f2faf9"/>
+      <stop offset=".32" stop-color="#dde6e8"/>
+      <stop offset=".68" stop-color="#a5b4bb"/>
+      <stop offset="1" stop-color="#e1ecee"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="1" y2=".8">
+      <stop stop-color="#c46349"/>
+      <stop offset=".52" stop-color="#a84434"/>
+      <stop offset="1" stop-color="#913a31"/>
+    </linearGradient>
+    <linearGradient id="inset-shade" x2=".08" y2="1">
+      <stop stop-color="#152e39" stop-opacity=".38"/>
+      <stop offset=".07" stop-color="#152e39" stop-opacity=".09"/>
+      <stop offset=".21" stop-color="#152e39" stop-opacity="0"/>
+      <stop offset=".87" stop-color="#fef9e8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fef9e8" stop-opacity=".31"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="1" y2=".12">
+      <stop stop-color="#879ca7"/>
+      <stop offset=".018" stop-color="#ebf3f5"/>
+      <stop offset=".044" stop-color="#cbd7db"/>
+      <stop offset=".21" stop-color="#bfccd2"/>
+      <stop offset=".43" stop-color="#e2eaec"/>
+      <stop offset=".78" stop-color="#c4d1d7"/>
+      <stop offset=".97" stop-color="#c7d1d6"/>
+      <stop offset="1" stop-color="#788d98"/>
+    </linearGradient>
+    <linearGradient id="metal-edge" x2="0" y2="1">
+      <stop stop-color="#f7fcfb"/>
+      <stop offset=".42" stop-color="#c7d3d9"/>
+      <stop offset="1" stop-color="#6e8794"/>
+    </linearGradient>
+    <linearGradient id="rolled-metal" x2="1" y2="0">
+      <stop stop-color="#849ba7"/>
+      <stop offset=".24" stop-color="#f6fbfc"/>
+      <stop offset=".56" stop-color="#d4e1e6"/>
+      <stop offset="1" stop-color="#94a7b0" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="checks" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 0h26v26H0z" fill="#fbebc9"/>
+      <path d="M0 0h13v26H0zM0 0h26v13H0z" fill="#d9ab6a" fill-opacity=".37"/>
+      <path d="M0 0h13v13H0z" fill="#cd9b56" fill-opacity=".21"/>
+      <path d="M0 13h26M13 0v26" stroke="#fff8e7" stroke-opacity=".36" stroke-width=".6"/>
+    </pattern>
+    <pattern id="brushing" width="48" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 1.5h48M9 6.5h33" stroke="#f7ffff" stroke-opacity=".29" stroke-width=".6"/>
+      <path d="M0 4.5h48M13 8.5h15" stroke="#627984" stroke-opacity=".13" stroke-width=".5"/>
+    </pattern>
+    <filter id="soft-shadow" x="-15%" y="-120%" width="130%" height="340%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <clipPath id="well">
+      <rect x="34" y="32" width="352" height="214" rx="25"/>
+    </clipPath>
+    <clipPath id="foil-outline">
+      <rect y="26" width="355" height="223" rx="22"/>
+    </clipPath>
+    <clipPath id="remaining-foil">
+      <rect class="peel-travel" width="355" height="294" transform="translate(355 0)"/>
+    </clipPath>
+  </defs>
+
+  <g transform="rotate(-3 210 146)">
+    <ellipse cx="213" cy="261" rx="182" ry="13" fill="#254958" fill-opacity=".34" filter="url(#soft-shadow)"/>
+    <rect x="23" y="39" width="375" height="229" rx="33" fill="url(#side)" stroke="#748891" stroke-width="1.4"/>
+    <rect x="24" y="41" width="373" height="226" rx="32" fill="url(#side-light)"/>
+    <path d="M31 244q7 16 27 17h302q20-1 28-15" fill="none" stroke="#e3eff0" stroke-opacity=".35" stroke-width="1.2"/>
+
+    <rect x="22" y="22" width="376" height="233" rx="33" fill="url(#rim)" stroke="#a0afb6" stroke-width="1.4"/>
+    <rect x="27" y="26" width="366" height="224" rx="29" fill="none" stroke="#f6fbfa" stroke-width="1.6"/>
+    <rect x="33" y="31" width="354" height="216" rx="26" fill="#8398a1"/>
+    <g clip-path="url(#well)">
+      <rect x="34" y="32" width="352" height="214" fill="url(#checks)"/>
+      <rect x="46" y="49" width="328" height="129" rx="9" fill="#263b43" fill-opacity=".2"/>
+      <rect x="46" y="45" width="328" height="129" rx="9" fill="url(#paper)" stroke="#f4d8af" stroke-width="1.4"/>
+      <rect x="52" y="51" width="316" height="117" rx="5" fill="none" stroke="#f5d1aa" stroke-opacity=".64"/>
+      <path d="M53 163h314" stroke="#f8e6c7" stroke-width="2"/>
+      <path d="M53 166h314" stroke="#233c44" stroke-width="3"/>
+      <text x="65" y="99" fill="#ffefd1" font-family="Arial, sans-serif" font-size="36" font-weight="900" letter-spacing=".4">
+        MERGED<tspan x="65" y="141">PATCHES</tspan>
+      </text>
+      <g transform="translate(275 64)" fill="none" stroke="#fae8cb" stroke-width="3.2" stroke-linecap="round">
+        <path d="M13 19v43m0-10c0-22 31-17 31-33V14"/>
+        <circle cx="13" cy="13" r="6.5"/>
+        <circle cx="13" cy="68" r="6.5"/>
+        <circle cx="44" cy="8" r="6.5"/>
+      </g>
+      <rect x="34" y="32" width="352" height="214" rx="25" fill="url(#inset-shade)"/>
+    </g>
+
+    <g transform="translate(33 0)">
+      <g clip-path="url(#remaining-foil)">
+        <g clip-path="url(#foil-outline)">
+          <path d="M24 26h317q14 0 14 14v194q0 15-14 15H24Q0 249 0 224V51q0-25 24-25Z"
+            fill="url(#metal)" stroke="#889ca6" stroke-width="1.6"/>
+          <rect x="2" y="29" width="350" height="217" rx="22" fill="url(#brushing)"/>
+          <rect x="8" y="34" width="330" height="207" rx="16" fill="none" stroke="url(#metal-edge)" stroke-width="2"/>
+          <rect x="105" y="104" width="140" height="68" rx="30" fill="none" stroke="#77909c" stroke-opacity=".34" stroke-width="1.5"/>
+          <rect x="109" y="108" width="132" height="60" rx="25" fill="none" stroke="#f1f9fa" stroke-opacity=".63" stroke-width="1.4"/>
+          <path class="peel-travel" transform="translate(355 0)"
+            d="M0 39Q0 27 12 27h20v221H12Q0 248 0 236Z" fill="url(#rolled-metal)"/>
+        </g>
+      </g>
+      <g class="peel-travel" transform="translate(355 0)">
+        <path d="M4 128h-21a13 13 0 0 0 0 26H4a13 13 0 0 0 0-26Zm-21 7H-6a6 6 0 0 1 0 12h-11a6 6 0 0 1 0-12Z"
+          fill="url(#metal-edge)" fill-rule="evenodd" stroke="#697f89" stroke-width="1.2"/>
+        <path d="M-25 141a8 8 0 0 1 8-8H2" fill="none" stroke="#f1fbfa" stroke-linecap="round" stroke-opacity=".8" stroke-width="1.6"/>
+        <circle cx="5" cy="141" r="3.5" fill="#8498a2" stroke="#e4eded"/>
+      </g>
+    </g>
+
+    <rect x="29.5" y="27.5" width="361" height="223" rx="28" fill="none" stroke="#aebfc5" stroke-width="1.4"/>
+    <path d="M56 28h309M57 249h306" fill="none" stroke="#edf5f6" stroke-linecap="round" stroke-opacity=".8" stroke-width="1.8"/>
+  </g>
+</svg>
