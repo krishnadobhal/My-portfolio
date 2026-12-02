@@ -74,6 +74,10 @@
   padding-inline: var(--gutter);
 }
 
+.introSummary {
+  @apply sr-only;
+}
+
 .label,
 .profileLink {
   display: inline-flex;
@@ -132,6 +136,19 @@
   height: 3.5rem;
   margin: -0.875rem var(--gutter) 1.5rem;
   pointer-events: none;
+}
+
+@media (width < 64rem), (hover: none) and (pointer: coarse) {
+  .case,
+  .beachFinds {
+    display: none;
+  }
+
+  .introSummary {
+    @apply not-sr-only;
+    max-width: 24ch;
+    margin-block: 1.5rem 1rem;
+  }
 }
 
 .beachFind {

@@ -116,7 +116,7 @@ export default function OpenSource() {
         <ContributionGallery decorations={<BeachFinds />} intro={
           <div className={styles.intro}>
             <h1 className={`${styles.label} text-h3`}>Open Source</h1>
-            <p className="sr-only">
+            <p className={`${styles.introSummary} text-h2`}>
               Code I&apos;ve shipped into other people&apos;s projects.
             </p>
             <div className={styles.case}>
