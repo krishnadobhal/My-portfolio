@@ -3,52 +3,25 @@ import Footer from "@/Component/Footer/page";
 import Image from "next/image";
 import { ArrowUpRight, Star } from "lucide-react";
 import { BeachFinds } from "./beach-finds";
+import claudeMemLogo from "./claude-mem-logo.webp";
 import portfolioTin from "./portfolio-tin.svg";
 import { ContributionGallery } from "./contribution-gallery";
 import styles from "./gallery.module.css";
+import openMausBotLogo from "./openmausbot-logo.webp";
+import pipesHubLogo from "./pipeshub-logo.webp";
 
 export const metadata = { title: "Open Source — Krishna Dobhal" };
 
 const REPO = "https://github.com";
 
-// Top 10 merged PRs to other people's repos, picked by repo reach and scope.
+const PROJECTS = {
+  "thedotmack/claude-mem": { name: "Claude-Mem", logo: claudeMemLogo },
+  "pipeshub-ai/pipeshub-ai": { name: "PipesHub", logo: pipesHubLogo },
+  "milind-soni/OpenMausBot": { name: "OpenMausBot", logo: openMausBotLogo },
+};
+
+// Ten merged PRs, ordered by user impact and technical depth.
 const CONTRIBUTIONS = [
-  {
-    repo: "thedotmack/claude-mem",
-    stars: "119k",
-    pr: 6180,
-    title: "Load recalled memory at session start for Grok Build",
-    description:
-      "Wired claude-mem's recalled context into Grok Build sessions through a rules file, so memory is present from the first turn.",
-    tags: ["TypeScript", "Agents", "Memory"],
-  },
-  {
-    repo: "thedotmack/claude-mem",
-    stars: "119k",
-    pr: 6284,
-    title: "MCP-only install for Hermes Desktop",
-    description:
-      "Added a setup path for Hermes Desktop that installs claude-mem purely over MCP, with no hooks required.",
-    tags: ["TypeScript", "MCP", "Installer"],
-  },
-  {
-    repo: "thedotmack/claude-mem",
-    stars: "119k",
-    pr: 6286,
-    title: "VS Code Copilot setup via MCP installer",
-    description:
-      "Brought VS Code Copilot into the supported agents with a copilot-vscode MCP installer.",
-    tags: ["TypeScript", "MCP", "Copilot"],
-  },
-  {
-    repo: "pipeshub-ai/pipeshub-ai",
-    stars: "4k",
-    pr: 6198,
-    title: "Add Apollo to the MCP server catalog",
-    description:
-      "Registered Apollo as a connectable server in PipesHub's MCP catalog.",
-    tags: ["MCP", "Integrations"],
-  },
   {
     repo: "milind-soni/OpenMausBot",
     stars: "27k",
@@ -61,20 +34,20 @@ const CONTRIBUTIONS = [
   {
     repo: "milind-soni/OpenMausBot",
     stars: "27k",
-    pr: 6480,
-    title: "Image generation with Higgsfield via MCP sign-in",
-    description:
-      "Let bots make images with Higgsfield, authenticating through its MCP sign-in flow.",
-    tags: ["TypeScript", "MCP", "Images"],
-  },
-  {
-    repo: "milind-soni/OpenMausBot",
-    stars: "27k",
     pr: 5880,
     title: "Devin as a built-in engine over ACP",
     description:
       "Added Devin as a first-class engine speaking the Agent Client Protocol; later extended it with mid-turn steering (#6430).",
     tags: ["TypeScript", "ACP", "Agents"],
+  },
+  {
+    repo: "thedotmack/claude-mem",
+    stars: "119k",
+    pr: 6180,
+    title: "Load recalled memory at session start for Grok Build",
+    description:
+      "Wired claude-mem's recalled context into Grok Build sessions through a rules file, so memory is present from the first turn.",
+    tags: ["TypeScript", "Agents", "Memory"],
   },
   {
     repo: "milind-soni/OpenMausBot",
@@ -103,7 +76,43 @@ const CONTRIBUTIONS = [
       "Fixed skills being staged outside the turn's workspace so Antigravity bots can actually find them.",
     tags: ["TypeScript", "Antigravity", "Bug fix"],
   },
-];
+  {
+    repo: "milind-soni/OpenMausBot",
+    stars: "27k",
+    pr: 6480,
+    title: "Image generation with Higgsfield via MCP sign-in",
+    description:
+      "Let bots make images with Higgsfield, authenticating through its MCP sign-in flow.",
+    tags: ["TypeScript", "MCP", "Images"],
+  },
+  {
+    repo: "thedotmack/claude-mem",
+    stars: "119k",
+    pr: 6286,
+    title: "VS Code Copilot setup via MCP installer",
+    description:
+      "Brought VS Code Copilot into the supported agents with a copilot-vscode MCP installer.",
+    tags: ["TypeScript", "MCP", "Copilot"],
+  },
+  {
+    repo: "thedotmack/claude-mem",
+    stars: "119k",
+    pr: 6284,
+    title: "MCP-only install for Hermes Desktop",
+    description:
+      "Added a setup path for Hermes Desktop that installs claude-mem purely over MCP, with no hooks required.",
+    tags: ["TypeScript", "MCP", "Installer"],
+  },
+  {
+    repo: "pipeshub-ai/pipeshub-ai",
+    stars: "4k",
+    pr: 6198,
+    title: "Add Apollo to the MCP server catalog",
+    description:
+      "Registered Apollo as a connectable server in PipesHub's MCP catalog.",
+    tags: ["MCP", "Integrations"],
+  },
+] as const;
 
 export default function OpenSource() {
   return (
@@ -140,20 +149,28 @@ export default function OpenSource() {
                   <span className={`${styles.number} text-h2`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <a
-                    className={`${styles.prLink} text-label`}
-                    href={`${REPO}/${contribution.repo}/pull/${contribution.pr}`}
-                  >
-                    PR #{contribution.pr}
-                    <span className="sr-only"> on GitHub</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
+                  <div className={`${styles.project} text-small`}>
+                    <Image
+                      src={PROJECTS[contribution.repo].logo}
+                      className={styles.projectLogo}
+                      alt=""
+                      unoptimized
+                    />
+                    <strong className="font-black">{PROJECTS[contribution.repo].name}</strong>
+                  </div>
                 </div>
                 <div className={styles.ticketBody}>
                   <h3 className={`${styles.title} text-h3`}>{contribution.title}</h3>
                   <p className="text-small">{contribution.description}</p>
                   <div className={`${styles.metadata} text-small`}>
-                    <p className={styles.repo}>{contribution.repo}</p>
+                    <a
+                      className={`${styles.prLink} text-label`}
+                      href={`${REPO}/${contribution.repo}/pull/${contribution.pr}`}
+                    >
+                      PR #{contribution.pr}
+                      <span className="sr-only"> on GitHub</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
                     <span className={styles.stars}>
                       <Star size={12} aria-hidden="true" />
                       {contribution.stars}

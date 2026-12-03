@@ -386,14 +386,30 @@
 .stub {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.625rem;
   height: var(--stub-height);
   margin-inline: var(--inset);
   border-bottom: 1px dashed var(--ticket-rule);
 }
 
 .number {
+  flex-shrink: 0;
   color: var(--deck-accent);
+}
+
+.project {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.projectLogo {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .stars {
@@ -416,15 +432,10 @@
 .metadata {
   display: flex;
   width: 100%;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.375rem;
   margin-top: 0.125rem;
-}
-
-.repo {
-  color: var(--ticket-muted);
-  overflow-wrap: anywhere;
 }
 
 .title {
