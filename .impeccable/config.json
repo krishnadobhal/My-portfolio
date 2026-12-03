@@ -26,6 +26,24 @@
         "value": "wobble",
         "createdAt": "2026-12-03T13:31:21.541Z",
         "reason": "agent triage: wobble is a 6px ease-in-out side-to-side bubble drift, no bounce/elastic curve"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "src/Component/Navbar/navbar.module.css"
+        ],
+        "createdAt": "2026-12-03T18:11:26.448Z",
+        "reason": "assistant: nav label slide-out and menu glide animate max-width/height on tiny pill elements, the reference miscstudio.nl pattern the user asked to copy; no reflow of page content"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "src/app/home.module.css"
+        ],
+        "createdAt": "2026-12-03T18:11:26.726Z",
+        "reason": "assistant: pre-existing scroll progress bar width, unchanged and not part of this work"
       }
     ]
   }

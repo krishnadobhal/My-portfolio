@@ -38,20 +38,6 @@
   outline-color: var(--rust);
 }
 
-/* Shared navbar, restyled for the light world (same as /open-source). */
-.page > nav {
-  --color-paper: var(--deep);
-  --color-amber: var(--rust);
-  color: var(--deep);
-  background-color: var(--nav-surface);
-  border-color: var(--rule);
-}
-/* One left edge for nav and every section. */
-.page > nav > div {
-  max-width: none;
-  padding-inline: var(--gutter);
-}
-
 .soft {
   color: var(--deep-soft);
 }
