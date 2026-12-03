@@ -8,7 +8,7 @@
   --nav-surface: #e8f4f2eb;
   --deck-accent: #963f33;
   --deck-rule: rgb(25 54 64 / 24%);
-  --deck-shadow: rgb(35 67 77 / 20%);
+  --deck-shadow: rgb(96 70 34 / 24%); /* warm: tickets lie on sand */
   --nav-height: calc(4rem + 1px);
   min-height: 100vh;
   color: var(--deep-blue);
@@ -19,14 +19,6 @@
   --deep-blue: var(--ink);
   --deck-rule: var(--ink-rule);
   --deck-accent: var(--ink-accent);
-}
-
-.page > nav {
-  --color-paper: var(--deep-blue);
-  --color-amber: var(--deck-accent);
-  color: var(--deep-blue);
-  background-color: var(--nav-surface);
-  border-color: var(--deck-rule);
 }
 
 .page > footer {

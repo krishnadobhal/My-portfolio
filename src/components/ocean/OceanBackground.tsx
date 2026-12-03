@@ -4,6 +4,7 @@ import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, t
 import { usePathname } from "next/navigation";
 import { Fragment, useCallback, useEffect, useState, type CSSProperties } from "react";
 import ripples from "@/app/open-source/water-ripples.webp";
+import BeachBackground from "@/components/beach/BeachBackground";
 import { GRADIENT, pickInk } from "./depth";
 import styles from "./ocean.module.css";
 
@@ -83,7 +84,12 @@ function Swimmer({ c, i, progress }: { c: Creature; i: number; progress: MotionV
 const PAUSE =<path d="M6 4h4v16H6zM14 4h4v16h-4z" />;
 const PLAY = <path d="M7 4l13 8-13 8z" />;
 
+// The open-source page sits on the beach; every other page dives into the ocean.
 export default function OceanBackground() {
+  return usePathname() === "/open-source" ? <BeachBackground /> : <Ocean />;
+}
+
+function Ocean() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
   // Our own progress: motion's scrollYProgress stays at 0 on this page (its scroll length is measured
