@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { RouteSettled } from "@/components/page-transition";
+import { CursorHalo } from "@/components/cursor-halo";
 import OceanBackground from "@/components/ocean/OceanBackground";
 
 const archivo = Archivo({
@@ -28,6 +29,7 @@ export default function RootLayout({
         <OceanBackground />
         <LenisProvider>{children}</LenisProvider>
         <RouteSettled />
+        <CursorHalo />
       </body>
     </html>
   );
