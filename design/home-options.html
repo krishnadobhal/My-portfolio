@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --aqua: #d6ecee;
+  --deep: #193640;
+  --deep-soft: rgb(25 54 64 / 74%);
+  --note: #fcf3df;
+  --rust: #963f33;
+  --rule: rgb(25 54 64 / 22%);
+  --shadow: 0 18px 40px -18px rgb(35 67 77 / 45%), 0 2px 6px rgb(35 67 77 / 14%);
+  --nav: #e8f4f2eb;
+  --vh: 900px;
+  --gutter: clamp(16px, 3vw, 48px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--deep); }
+body {
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  color: var(--deep);
+  background: var(--aqua);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--deep); color: var(--aqua); }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+a { color: inherit; text-underline-offset: .2em; }
+
+/* water ground, same treatment as /open-source */
+.water { position: fixed; inset: 0; z-index: -1; background: var(--aqua); }
+.water img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72); opacity: .9; }
+.water::after { content: ""; position: absolute; inset: 0; background: rgb(214 231 242 / 28%); }
+
+/* type: one family, two-sentence headings, second drops soft */
+.h-mega { font-weight: 700; font-size: clamp(40px, 5.4vw, 88px); line-height: .98; letter-spacing: -0.04em; text-wrap: balance; }
+.h-sec { font-weight: 700; font-size: clamp(32px, 3.6vw, 60px); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
+.soft { color: var(--deep-soft); }
+.body { font-size: 17px; line-height: 1.55; max-width: 60ch; }
+.small { font-size: 13px; letter-spacing: .01em; line-height: 1.4; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* nav: the frosted pill from /open-source */
+.nav {
+  position: fixed; top: 16px; left: 50%; translate: -50% 0; z-index: 20;
+  display: flex; align-items: center; gap: 4px; padding: 6px;
+  background: var(--nav); border: 1px solid var(--rule); border-radius: 999px;
+  box-shadow: 0 8px 24px -12px rgb(20 19 18 / 30%); backdrop-filter: blur(10px);
+  font-size: 14px; font-weight: 500; white-space: nowrap;
+}
+.nav b { padding: 0 14px 0 12px; font-weight: 700; letter-spacing: -0.02em; }
+.nav a { padding: 8px 12px; border-radius: 999px; text-decoration: none; transition: background .2s; }
+.nav a:hover { background: rgb(25 54 64 / 8%); }
+.nav .live { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--deep); color: var(--aqua); }
+.nav .live i { width: 7px; height: 7px; border-radius: 50%; background: #7fd6a6; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px;
+  border-radius: 999px; font: 600 16px/1 Archivo, sans-serif; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: transform .3s var(--ease), background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--rust); color: var(--note); box-shadow: 0 10px 20px -12px rgb(20 19 18 / 45%); }
+.btn.ghost { background: var(--nav); border-color: var(--rule); color: var(--deep); }
+.btn svg { width: 18px; height: 18px; }
+
+main { display: flex; flex-direction: column; }
+section { position: relative; }
+.wrap { width: min(1320px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+/* lede: lives in whichever block opens the page */
+.lede { display: grid; gap: 22px; }
+.lede .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ── block: dot name ─────────────────────────── */
+.b-dots { height: var(--vh); min-height: 620px; overflow: hidden; }
+.b-dots .slot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 48px; display: flex; justify-content: space-between; align-items: end; gap: 32px; pointer-events: none; }
+.b-dots .slot > * { pointer-events: auto; }
+.b-dots .meta { text-align: right; display: grid; gap: 6px; }
+.finds img { position: absolute; width: clamp(56px, 6vw, 96px); filter: drop-shadow(0 12px 10px rgb(35 67 77 / 28%)); pointer-events: none; }
+.b-dial .lede-slot:empty, .b-ring .lede-slot:empty { display: none; }
+body[data-v="a"] .b-dots .lede .h-mega { max-width: 17ch; font-size: clamp(44px, 6.6vw, 116px); }
+body:not([data-v="a"]) .b-dots { height: calc(var(--vh) * .72); }
+body:not([data-v="a"]) .b-dots .slot { justify-content: center; text-align: center; }
+
+/* ── block: experience dial (pinned) ─────────── */
+.b-dial { height: calc(var(--vh) * 4.2); }
+.b-dial .pin { position: sticky; top: 0; height: var(--vh); min-height: 620px; overflow: hidden; display: grid; grid-template-columns: minmax(150px, .7fr) 1.5fr 1.2fr; align-items: center; gap: 24px; padding: 96px var(--gutter) 40px; }
+.b-dial .head { position: absolute; top: 96px; left: var(--gutter); right: var(--gutter); }
+.wheel { position: relative; height: 340px; overflow: hidden; mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+.wheel .reel { position: absolute; left: 0; top: 50%; transition: translate .9s var(--ease); }
+.wheel .reel div { height: 120px; display: flex; align-items: center; font-weight: 700; font-size: clamp(64px, 8vw, 128px); letter-spacing: -0.05em; line-height: 1; }
+.wheel-meta { margin-top: 8px; display: grid; gap: 4px; }
+.steps { position: relative; height: 420px; }
+.step { position: absolute; inset: 0; display: grid; align-content: center; gap: 14px; transition: opacity .6s var(--ease), translate .8s var(--ease), filter .6s; }
+.step h3 { font-weight: 700; font-size: clamp(26px, 2.4vw, 38px); letter-spacing: -0.03em; line-height: 1.05; }
+.step .co { font-weight: 600; font-size: 14px; color: var(--rust); }
+.dial-dots { position: relative; height: 420px; }
+.dial-dots canvas, .b-dots canvas, .b-ring canvas { display: block; width: 100% !important; height: 100% !important; }
+.progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 32px; height: 2px; background: var(--rule); }
+.progress i { display: block; height: 100%; width: 0; background: var(--rust); transition: width .5s var(--ease); }
+.embed .b-dial, .embed .b-ring { height: var(--vh); }
+body[data-v="c"] .b-dial .head { display: none; }
+body[data-v="c"] .b-dial .lede-slot { position: absolute; top: 92px; left: var(--gutter); right: var(--gutter); z-index: 2; }
+body[data-v="c"] .b-dial .lede .h-mega { font-size: clamp(36px, 4vw, 64px); max-width: 16ch; }
+body[data-v="c"] .b-dial .pin { padding-top: 300px; align-items: start; }
+body[data-v="c"] .b-dial .lede .cta { position: absolute; right: 0; top: 4px; }
+
+/* ── block: work ring (pinned, three.js) ─────── */
+.b-ring { height: calc(var(--vh) * 4); }
+.b-ring .pin { position: sticky; top: 0; height: var(--vh); min-height: 620px; overflow: hidden; }
+.b-ring .stage { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+.b-ring .stage:active { cursor: grabbing; }
+.b-ring .head { position: absolute; top: 96px; left: var(--gutter); z-index: 2; pointer-events: none; }
+.b-ring .caption { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 36px; display: flex; justify-content: space-between; align-items: end; gap: 24px; z-index: 2; }
+.b-ring .caption .body { max-width: 52ch; }
+.b-ring .ctrl { display: flex; gap: 8px; align-items: center; }
+.icon-btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--nav); border: 1px solid var(--rule); cursor: pointer; color: var(--deep); transition: background .2s; }
+.icon-btn:hover { background: var(--note); }
+.icon-btn svg { width: 20px; height: 20px; }
+.counter { min-width: 64px; text-align: center; font-weight: 600; }
+body[data-v="b"] .b-ring .head { display: none; }
+body[data-v="b"] .b-ring .lede-slot { position: absolute; top: 92px; left: var(--gutter); right: var(--gutter); z-index: 2; display: flex; justify-content: space-between; align-items: start; gap: 32px; pointer-events: none; }
+body[data-v="b"] .b-ring .lede { pointer-events: auto; }
+body[data-v="b"] .b-ring .lede .h-mega { font-size: clamp(36px, 4.2vw, 68px); max-width: 15ch; }
+.ring-list, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ── block: proof notes ──────────────────────── */
+.b-notes { padding: 120px 0 140px; }
+.notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: 56px; }
+.note { position: relative; background: var(--note); padding: 30px 22px 24px; border-radius: 3px; box-shadow: var(--shadow); rotate: var(--r); translate: 0 var(--y); transition: rotate .5s var(--ease), translate .5s var(--ease); }
+.note:hover { rotate: 0deg; translate: 0 calc(var(--y) - 6px); }
+.note::before { content: ""; position: absolute; top: 12px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--rust); box-shadow: 0 2px 3px rgb(0 0 0 / 30%); }
+.note strong { display: block; font-size: clamp(48px, 5vw, 80px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin-top: 18px; }
+.note span { display: block; margin-top: 12px; color: var(--deep-soft); font-size: 15px; line-height: 1.4; }
+
+/* ── block: toolkit ──────────────────────────── */
+.b-tools { padding: 40px 0 140px; }
+.tools { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+.tool-rows { border-top: 1px solid var(--rule); }
+.tool-rows div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); font-size: 17px; }
+.tool-rows dt { font-weight: 600; }
+.tool-rows dd { color: var(--deep-soft); }
+
+/* ── block: contact ──────────────────────────── */
+.b-contact { background: var(--deep); color: var(--aqua); padding: 120px 0 0; border-radius: 28px 28px 0 0; }
+.b-contact .soft { color: rgb(214 236 238 / 70%); }
+.b-contact .mail { display: inline-block; margin-top: 48px; font-size: clamp(26px, 3.4vw, 54px); font-weight: 600; letter-spacing: -0.03em; text-decoration: none; border-bottom: 2px solid var(--rust); padding-bottom: 6px; overflow-wrap: anywhere; }
+.b-contact .cols { display: flex; gap: 48px; margin-top: 64px; flex-wrap: wrap; }
+.b-contact .cols a { display: block; padding: 4px 0; }
+.b-contact .foot { margin-top: 120px; border-top: 1px solid rgb(214 236 238 / 15%); padding: 22px 0 28px; display: flex; justify-content: space-between; }
+
+/* option switcher (prototype chrome) */
+.switch { position: fixed; z-index: 30; left: 16px; top: 16px; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: var(--deep); color: var(--aqua); font-size: 13px; box-shadow: 0 12px 32px -10px rgb(0 0 0 / 50%); }
+.switch a { white-space: nowrap; padding: 8px 12px; border-radius: 10px; text-decoration: none; opacity: .7; }
+.switch a[aria-current] { background: var(--aqua); color: var(--deep); opacity: 1; font-weight: 600; }
+
+/* ── page transition: same keyframes, real View Transitions API ── */
+::view-transition { background: var(--deep); }
+::view-transition-old(root) { animation: page-leave .9s both; transform-origin: 50% 0; }
+::view-transition-new(root) { animation: page-arrive 1.2s both; transform-origin: 50% 0; }
+@keyframes page-leave {
+  0% { transform: none; border-radius: 0; animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+  50% { transform: scale(.86); border-radius: 28px; animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+  100% { transform: translateY(-110%) scale(.86); border-radius: 28px; }
+}
+@keyframes page-arrive {
+  0%, 33% { transform: translateY(110%) scale(.86); border-radius: 28px; animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+  66% { transform: scale(.86); border-radius: 28px; animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+  100% { transform: none; border-radius: 0; }
+}
+.oss { display: none; min-height: var(--vh); padding: 140px var(--gutter) 80px; }
+body[data-route="oss"] main { display: none; }
+body[data-route="oss"] .oss { display: block; }
+.oss .ticket { margin-top: 56px; width: min(520px, 100%); background: #f3e6cb; padding: 32px; border-radius: 6px; box-shadow: var(--shadow); rotate: -1.5deg; }
+
+@media (max-width: 860px) {
+  .switch { top: auto; bottom: 16px; left: 50%; translate: -50% 0; }
+  .nav { left: 16px; right: 16px; translate: none; justify-content: space-between; overflow-x: auto; }
+  .nav .hide-sm { display: none; }
+  .b-dots .slot { flex-direction: column; align-items: start; }
+  .b-dots .meta { text-align: left; }
+  .finds { display: none; }
+  .step[aria-current="false"] { opacity: 0 !important; }
+  .b-dial .pin { grid-template-columns: 1fr; align-content: start; gap: 8px; padding-top: 196px; }
+  .wheel { height: 130px; } .wheel .reel div { height: 64px; font-size: 56px; }
+  .steps { height: 210px; }
+  .dial-dots { height: 150px; }
+  .notes { grid-template-columns: 1fr 1fr; }
+  .tools { grid-template-columns: 1fr; }
+  .tool-rows div { grid-template-columns: 1fr; gap: 4px; }
+  .b-ring .caption { flex-direction: column; align-items: start; }
+  body[data-v="b"] .b-ring .lede-slot, body[data-v="c"] .b-dial .lede-slot { top: 80px; }
+  body[data-v="c"] .b-dial .lede .cta { position: static; }
+  body[data-v="c"] .b-dial .pin { padding-top: 330px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+</style>
+</head>
+<body data-v="a">
+<div class="water" aria-hidden="true"><img src="../src/app/open-source/water-ripples.webp" alt=""></div>
+
+<nav class="nav" aria-label="Primary">
+  <b>Krishna Dobhal</b>
+  <a href="#work" class="hide-sm">Work</a>
+  <a href="#projects" class="hide-sm">Projects</a>
+  <a href="#open-source" data-go="oss">Open source</a>
+  <a href="#contact" class="live"><i></i><span>Available<span class="hide-sm"> for work</span></span></a>
+</nav>
+
+<main>
+  <!-- hero/headline, moved into whichever block opens the page -->
+  <template id="lede-tpl">
+    <div class="lede">
+      <h1 class="h-mega">Backend systems that hold up under load. <span class="soft">Built and shipped from Gurugram.</span></h1>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Get in touch
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+    </div>
+  </template>
+
+  <section class="b-dots" data-block="dots" aria-label="Krishna Dobhal">
+
+    <div class="finds" aria-hidden="true">
+      <img src="../src/app/open-source/scallop.webp" alt="" style="right:9%;top:16%;rotate:14deg">
+      <img src="../src/app/open-source/sea-glass.webp" alt="" style="left:6%;top:20%;rotate:-18deg;width:54px">
+      <img src="../src/app/open-source/starfish.webp" alt="" style="right:30%;bottom:26%;rotate:-8deg;width:64px">
+    </div>
+    <div class="slot lede-slot"></div>
+  </section>
+
+  <section class="b-notes" data-block="notes" aria-labelledby="notes-h">
+    <div class="wrap">
+      <h2 class="h-sec" id="notes-h">Numbers from production. <span class="soft">Not from a tutorial.</span></h2>
+      <div class="notes">
+        <div class="note" style="--r:-2.5deg;--y:0px"><strong class="num">50K</strong><span>Daily events resolved into B2B profiles</span></div>
+        <div class="note" style="--r:1.8deg;--y:28px"><strong class="num">95+</strong><span>Rollover indices no longer scanned per query</span></div>
+        <div class="note" style="--r:-1deg;--y:8px"><strong class="num">40%</strong><span>Lower cost per verified lead</span></div>
+        <div class="note" style="--r:2.6deg;--y:36px"><strong class="num">75MB</strong><span>Resident, against 1GB for GUI clients</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="b-dial" id="work" data-block="dial" aria-labelledby="dial-h">
+    <div class="pin">
+      <div class="head"><h2 class="h-sec" id="dial-h">Where I've shipped. <span class="soft">Two teams, six systems.</span></h2></div>
+      <div class="lede-slot"></div>
+      <div>
+        <div class="wheel" aria-hidden="true"><div class="reel" id="reel"></div></div>
+        <div class="wheel-meta small"><span class="num" id="dial-index">1 / 6</span><span class="soft" id="dial-span"></span></div>
+      </div>
+      <ol class="steps" id="steps" style="list-style:none;padding:0"></ol>
+      <div class="dial-dots" id="dial-dots" aria-hidden="true"></div>
+      <div class="progress"><i id="dial-progress"></i></div>
+    </div>
+  </section>
+
+  <section class="b-ring" id="projects" data-block="ring" aria-labelledby="ring-h">
+    <div class="pin">
+      <div class="stage" id="ring-stage" tabindex="0" aria-label="Project ring. Drag or use arrow keys to turn."></div>
+      <div class="head"><h2 class="h-sec" id="ring-h">Things I've built. <span class="soft">And merged into other people's.</span></h2></div>
+      <div class="lede-slot"></div>
+      <div class="caption">
+        <p class="small soft">Drag the ring, or use the arrows.</p>
+        <div class="sr" aria-live="polite"><h3 id="ring-title"></h3><p id="ring-desc"></p></div>
+        <div class="ctrl">
+          <button class="icon-btn" id="ring-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span class="counter num" id="ring-count">1 / 6</span>
+          <button class="icon-btn" id="ring-next" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <ol class="ring-list" id="ring-list"></ol>
+    </div>
+  </section>
+
+  <section class="b-tools" data-block="tools" aria-labelledby="tools-h">
+    <div class="wrap tools">
+      <h2 class="h-sec" id="tools-h">The toolkit. <span class="soft">What the work above runs on.</span></h2>
+      <dl class="tool-rows">
+        <div><dt>Languages</dt><dd>C++, Python, TypeScript</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, Express, GraphQL, Apollo Server, REST, JWT, OAuth</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch</dd></div>
+        <div><dt>Infra</dt><dd>Kafka, BullMQ, Prisma, Sequelize, FFmpeg, LangChain</dd></div>
+        <div><dt>Frontend</dt><dd>React, Next.js, Tailwind, Apollo Client, TanStack Query</dd></div>
+        <div><dt>Education</dt><dd>B.Tech Computer Science, Maharshi Dayanand University, 2021–2025</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="b-contact" id="contact" data-block="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 class="h-mega" id="contact-h">Hiring for backend? <span class="soft">Let's talk.</span></h2>
+      <a class="mail" href="mailto:krishnadobhal234@gmail.com">krishnadobhal234@gmail.com</a>
+      <div class="cols body">
+        <div><a href="https://www.linkedin.com/in/krishnadobhal/">LinkedIn</a><a href="https://github.com/krishnadobhal/">GitHub</a></div>
+        <div><a href="#open-source" data-go="oss">Open source</a><a href="#work">Experience</a></div>
+      </div>
+      <div class="foot small"><span>Krishna Dobhal</span><span class="soft">Gurugram, IN · 2026</span></div>
+    </div>
+  </section>
+</main>
+
+<!-- stand-in for /open-source, so the page transition can be felt -->
+<div class="oss" id="open-source">
+  <h1 class="h-mega">Ten merged pull requests. <span class="soft">Picked from 40+.</span></h1>
+  <div class="ticket"><p class="body">This is a stand-in for the real /open-source page. In the site, this transition runs on every route change.</p>
+    <p style="margin-top:20px"><a class="btn ghost" href="#top" data-go="home">Back home</a></p></div>
+</div>
+
+<nav class="switch" aria-label="Layout options">
+  <a href="?v=a" data-v="a">A · Shoreline</a>
+  <a href="?v=b" data-v="b">B · Tide ring</a>
+  <a href="?v=c" data-v="c">C · Logbook dial</a>
+</nav>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const V = new URLSearchParams(location.search).get("v") || "a";
+const EMBED = window.self !== window.top;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const VH = EMBED ? 820 : innerHeight;
+document.documentElement.style.setProperty("--vh", VH + "px");
+document.body.dataset.v = V;
+document.body.classList.toggle("embed", EMBED);
+document.querySelector(`.switch [data-v="${V}"]`).setAttribute("aria-current", "page");
+
+// ── composition: each option orders the same blocks differently ──
+const ORDER = {
+  a: ["dots", "ring", "notes", "dial", "tools", "contact"],
+  b: ["ring", "dial", "notes", "tools", "dots", "contact"],
+  c: ["dial", "ring", "notes", "tools", "dots", "contact"],
+};
+ORDER[V].forEach((k, i) => (document.querySelector(`[data-block="${k}"]`).style.order = i));
+const first = document.querySelector(`[data-block="${ORDER[V][0]}"] .lede-slot`);
+first.append(document.getElementById("lede-tpl").content.cloneNode(true));
+if (V === "a") {
+  first.insertAdjacentHTML("beforeend", `<div class="meta small"><span>Software developer intern, Outbox Labs</span><span class="soft">Backend · Search · Event pipelines</span></div>`);
+}
+
+// ── scroll progress through a pinned block (time-based when embedded) ──
+function progressOf(el) {
+  if (EMBED) return null;
+  const r = el.getBoundingClientRect();
+  return Math.min(1, Math.max(0, -r.top / (r.height - VH)));
+}
+
+// ── dot field: the material shared by hero name and dial (three.js points) ──
+class Dots {
+  constructor(host, { gap = 5, size = 2.6, color = "#193640", reach = 130 } = {}) {
+    this.host = host; this.gap = gap; this.reach = reach;
+    this.renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    host.append(this.renderer.domElement);
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10);
+    this.N = 16000;
+    this.pos = new Float32Array(this.N * 3);
+    this.vel = new Float32Array(this.N * 2);
+    this.tgt = new Float32Array(this.N * 2);
+    this.scl = new Float32Array(this.N);
+    this.on = new Float32Array(this.N);
+    this.geo = new THREE.BufferGeometry();
+    this.geo.setAttribute("position", new THREE.BufferAttribute(this.pos, 3));
+    this.geo.setAttribute("aScale", new THREE.BufferAttribute(this.scl, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthTest: false,
+      uniforms: { uColor: { value: new THREE.Color(color) }, uSize: { value: size * this.renderer.getPixelRatio() } },
+      vertexShader: `attribute float aScale; uniform float uSize;
+        void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); gl_PointSize = uSize * aScale; }`,
+      fragmentShader: `uniform vec3 uColor;
+        void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(uColor, smoothstep(.5, .32, d)); }`,
+    });
+    this.scene.add(new THREE.Points(this.geo, mat));
+    this.mouse = { x: 1e5, y: 1e5 };
+    host.addEventListener("pointermove", (e) => {
+      const r = host.getBoundingClientRect();
+      this.mouse.x = e.clientX - r.left - this.w / 2; this.mouse.y = this.h / 2 - (e.clientY - r.top);
+    });
+    host.addEventListener("pointerleave", () => (this.mouse.x = 1e5));
+    this.resize();
+    for (let i = 0; i < this.N; i++) { // start scattered like sand
+      this.pos[i * 3] = (Math.random() - .5) * this.w * 1.4;
+      this.pos[i * 3 + 1] = (Math.random() - .5) * this.h * 1.4;
+    }
+    new ResizeObserver(() => { this.resize(); this.draw && this.shape(this.draw, false); }).observe(host);
+  }
+  resize() {
+    this.w = this.host.clientWidth; this.h = this.host.clientHeight;
+    this.renderer.setSize(this.w, this.h, false);
+    Object.assign(this.camera, { left: -this.w / 2, right: this.w / 2, top: this.h / 2, bottom: -this.h / 2 });
+    this.camera.updateProjectionMatrix();
+  }
+  shape(draw, burst = true) {
+    this.draw = draw;
+    const c = document.createElement("canvas"); c.width = this.w; c.height = this.h;
+    const ctx = c.getContext("2d"); draw(ctx, this.w, this.h);
+    const d = ctx.getImageData(0, 0, this.w, this.h).data, pts = [];
+    for (let y = 0; y < this.h; y += this.gap) for (let x = 0; x < this.w; x += this.gap)
+      if (d[(y * this.w + x) * 4 + 3] > 120) pts.push(x - this.w / 2, this.h / 2 - y);
+    const n = pts.length / 2, order = [...Array(n).keys()].sort(() => Math.random() - .5);
+    for (let i = 0; i < this.N; i++) {
+      const k = order[i % Math.max(n, 1)] ?? 0;
+      this.tgt[i * 2] = pts[k * 2] ?? 0; this.tgt[i * 2 + 1] = pts[k * 2 + 1] ?? 0;
+      this.on[i] = i < n ? 1 : 0;
+      if (REDUCED) { this.pos[i * 3] = this.tgt[i * 2]; this.pos[i * 3 + 1] = this.tgt[i * 2 + 1]; this.scl[i] = this.on[i]; continue; }
+      if (burst) {
+        const a = Math.random() * Math.PI * 2, s = 6 + Math.random() * 14;
+        this.vel[i * 2] += Math.cos(a) * s; this.vel[i * 2 + 1] += Math.sin(a) * s;
+      }
+    }
+  }
+  frame(t) {
+    const { pos, vel, tgt, scl, on, mouse, reach } = this;
+    for (let i = 0; i < this.N; i++) {
+      const j = i * 3, k = i * 2;
+      const tx = tgt[k], ty = tgt[k + 1] + (REDUCED ? 0 : Math.sin(tgt[k] * .012 + t * 1.6) * 2.2);
+      let vx = vel[k] + (tx - pos[j]) * .045, vy = vel[k + 1] + (ty - pos[j + 1]) * .045;
+      const dx = pos[j] - mouse.x, dy = pos[j + 1] - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < reach * reach) { const d = Math.sqrt(d2) + .01, f = (1 - d / reach) * 3.2; vx += dx / d * f; vy += dy / d * f; }
+      vel[k] = vx * .82; vel[k + 1] = vy * .82;
+      pos[j] += vel[k]; pos[j + 1] += vel[k + 1];
+      scl[i] += ((on[i] ? 1 : 0) - scl[i]) * .08;
+    }
+    this.geo.attributes.position.needsUpdate = true;
+    this.geo.attributes.aScale.needsUpdate = true;
+    this.renderer.render(this.scene, this.camera);
+  }
+}
+
+const visible = new Map();
+const io = new IntersectionObserver((es) => es.forEach((e) => visible.set(e.target, e.isIntersecting)));
+
+await document.fonts.load("900 200px Archivo");
+
+// ── experience dial ──
+const STEPS = [
+  { co: "Outbox Labs", span: "Feb 2026 — now", year: "2026", title: "A dedicated Elasticsearch thread index", body: "Replaced query-time field collapsing, cutting inbox API latency and ending O(N) scans across 95+ rollover indices.", dot: "95+" },
+  { co: "Outbox Labs", span: "Feb 2026 — now", year: "2026", title: "Lead-Finder, a waterfall of email providers", body: "Cost-optimized routing with idempotent webhook verification. Cost per verified lead down 30–40%.", dot: "40%" },
+  { co: "Outbox Labs", span: "Feb 2026 — now", year: "2026", title: "Real-time visitor identity pipeline", body: "Tracking script, Kafka and BullMQ turning 50K+ daily events into enriched B2B profiles with live intent scoring.", dot: "50K" },
+  { co: "Outbox Labs", span: "Feb 2026 — now", year: "2026", title: "Full revamps of ReachInbox and Zapmail", body: "Led the UI, core workflows and platform architecture of both products.", icon: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M3 9h18 M9 21V9" },
+  { co: "AntWorks Financial Buddy", span: "Mar 2025 — Feb 2026", year: "2025", title: "Ant-Affiliate, end to end", body: "A full-stack platform where users sell financial services and earn commissions.", icon: "M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1 M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" },
+  { co: "AntWorks Financial Buddy", span: "Mar 2025 — Feb 2026", year: "2025", title: "Commission ledger APIs", body: "Admin credit and debit flows on Laravel 12 with JWT auth, strict validation and full transaction history.", icon: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z M9 12l2 2 4-4" },
+];
+const stepsEl = document.getElementById("steps"), reel = document.getElementById("reel");
+STEPS.forEach((s, i) => {
+  stepsEl.insertAdjacentHTML("beforeend", `<li class="step"><span class="co">${s.co}</span><h3>${s.title}</h3><p class="body soft">${s.body}</p></li>`);
+  reel.insertAdjacentHTML("beforeend", `<div class="num">${String(i + 1).padStart(2, "0")}</div>`);
+});
+const dialHost = document.getElementById("dial-dots");
+const dial = new Dots(dialHost, { gap: 5, size: 2.6, color: "#963f33", reach: 90 });
+const dialShape = (s) => (ctx, w, h) => {
+  if (s.dot) {
+    const fs = Math.min(w / (s.dot.length * .62), h * .7);
+    ctx.font = `900 ${fs}px Archivo`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s.dot, w / 2, h / 2);
+  } else {
+    const sc = Math.min(w, h) * .8 / 24;
+    ctx.translate(w / 2 - 12 * sc, h / 2 - 12 * sc); ctx.scale(sc, sc);
+    ctx.lineWidth = 2.3; ctx.lineCap = ctx.lineJoin = "round"; ctx.stroke(new Path2D(s.icon));
+  }
+};
+let active = -1;
+function setStep(i) {
+  if (i === active) return; active = i;
+  [...stepsEl.children].forEach((li, k) => {
+    const off = k - i;
+    li.style.opacity = off === 0 ? 1 : Math.abs(off) === 1 ? .18 : 0;
+    li.style.translate = `0 ${off * 70}%`;
+    li.style.filter = off === 0 ? "none" : "blur(6px)";
+    li.setAttribute("aria-current", off === 0 ? "step" : "false");
+  });
+  reel.style.translate = `0 ${-(i * (innerWidth < 860 ? 64 : 120)) - (innerWidth < 860 ? 32 : 60)}px`;
+  document.getElementById("dial-index").textContent = `${i + 1} / ${STEPS.length}`;
+  document.getElementById("dial-span").textContent = `${STEPS[i].co}, ${STEPS[i].span}`;
+  document.getElementById("dial-progress").style.width = `${(i + 1) / STEPS.length * 100}%`;
+  dial.shape(dialShape(STEPS[i]), true);
+}
+setStep(0);
+io.observe(dialHost);
+
+// ── work ring: curved paper tickets on the inside of a cylinder ──
+const WORK = [
+  { t: "DBShell", c: "Terminal SQL client", d: "Postgres, MySQL and SQLite from the terminal in React Ink. 75MB resident against 1GB for Electron and JVM clients, real query cancellation, AES-256-GCM saved credentials.", stub: "75MB", tags: "Node.js · TypeScript · React Ink", bg: "#f3e6cb" },
+  { t: "Streaming", c: "Video pipeline", d: "Microservices for upload, transcoding and adaptive playback. Chunked uploads to S3 emit Kafka events; FFmpeg transcodes to HLS.", stub: "HLS", tags: "Next.js · FFmpeg · Kafka · S3", bg: "#dce7d4" },
+  { t: "claude-mem", c: "Open source · merged PRs", d: "Merged pull requests into a 119k-star memory system for coding agents.", stub: "119k★", tags: "TypeScript · agents", bg: "#f0d8cd" },
+  { t: "OpenMausBot", c: "Open source · merged PRs", d: "Merged pull requests into a 27k-star agent project.", stub: "27k★", tags: "agents", bg: "#d6e7eb" },
+  { t: "PipesHub", c: "Open source · merged PRs", d: "Merged pull requests into PipesHub, 4k stars.", stub: "4k★", tags: "workplace AI", bg: "#e7deed" },
+  { t: "All ten PRs", c: "Open source", d: "Ten merged pull requests, picked from 40+. Open the open-source page.", stub: "40+", tags: "Open the gallery →", bg: "#193640", ink: "#d6ecee", go: true },
+];
+function ticketTexture(it) {
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 760;
+  const x = c.getContext("2d"), ink = it.ink || "#193640", W = 1200, H = 760, stubX = 900;
+  x.fillStyle = it.bg; x.beginPath(); x.roundRect(0, 0, W, H, 28); x.fill();
+  x.globalCompositeOperation = "destination-out"; // ticket notches
+  [[0, H / 2], [W, H / 2], [stubX, 0], [stubX, H]].forEach(([cx, cy]) => { x.beginPath(); x.arc(cx, cy, 34, 0, 7); x.fill(); });
+  x.globalCompositeOperation = "source-over";
+  x.strokeStyle = ink; x.globalAlpha = .35; x.setLineDash([10, 12]); x.lineWidth = 3;
+  x.beginPath(); x.moveTo(stubX, 50); x.lineTo(stubX, H - 50); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+  x.fillStyle = ink;
+  x.font = "600 34px Archivo"; x.globalAlpha = .62; x.fillText(it.c, 70, 110); x.globalAlpha = 1;
+  x.font = `700 ${it.t.length > 9 ? 118 : 140}px Archivo`; x.letterSpacing = "-5px"; x.fillText(it.t, 62, 300); x.letterSpacing = "0px";
+  x.font = "400 34px Archivo"; x.globalAlpha = .8;
+  const words = it.d.split(" "); let line = "", y = 400;
+  for (const w of words) { if (x.measureText(line + w).width > 760) { x.fillText(line, 70, y); line = ""; y += 48; } line += w + " "; }
+  x.fillText(line, 70, y); x.globalAlpha = 1;
+  x.font = "600 30px Archivo"; x.fillText(it.tags, 70, H - 70);
+  x.save(); x.translate(stubX + 150, H / 2); x.rotate(-Math.PI / 2); x.textAlign = "center";
+  x.font = "700 96px Archivo"; x.fillText(it.stub, 0, 34); x.restore();
+  x.fillStyle = "#963f33"; x.beginPath(); x.arc(W - 70, 70, 12, 0, 7); x.fill();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1; // seen from inside the ring
+  return tex;
+}
+const ringHost = document.getElementById("ring-stage");
+const rr = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+rr.setPixelRatio(Math.min(devicePixelRatio, 2));
+ringHost.append(rr.domElement);
+const rScene = new THREE.Scene(), rCam = new THREE.PerspectiveCamera(48, 1, .1, 50);
+const ring = new THREE.Group(); rScene.add(ring);
+const R = 6, SLICE = Math.PI * 2 / WORK.length, ARC = SLICE * .84, PH = R * ARC * (760 / 1200);
+const panels = WORK.map((it, i) => {
+  const g = new THREE.CylinderGeometry(R, R, PH, 48, 1, true, Math.PI - ARC / 2 + i * SLICE, ARC);
+  const m = new THREE.MeshBasicMaterial({ map: ticketTexture(it), side: THREE.BackSide, transparent: true, alphaTest: .02, depthWrite: false });
+  const mesh = new THREE.Mesh(g, m); mesh.userData.i = i; ring.add(mesh); return mesh;
+});
+function sizeRing() {
+  const w = ringHost.clientWidth, h = ringHost.clientHeight;
+  rr.setSize(w, h, false); rCam.aspect = w / h;
+  const b = V === "b", narrow = w < 700;
+  rCam.fov = narrow ? 80 : b ? 56 : 50;
+  rCam.position.set(0, 0, narrow ? 2.5 : 0);
+  // shove the ring clear of the headline: right of it on desktop B, below it elsewhere
+  rCam.setViewOffset(w, h, b && !narrow ? -w * .2 : 0, -h * (b ? (narrow ? .22 : .04) : .08), w, h);
+}
+new ResizeObserver(sizeRing).observe(ringHost); sizeRing();
+WORK.forEach((it) => document.getElementById("ring-list").insertAdjacentHTML("beforeend", `<li>${it.t}: ${it.d}</li>`));
+
+let ringIdx = 0, drag = 0, dragV = 0, rot = 0, dragging = false, lastX = 0, manual = 0;
+const ringBlock = document.querySelector(".b-ring");
+function ringTarget() {
+  const p = progressOf(ringBlock);
+  const base = p === null ? (performance.now() / 1000 / 4.5) : p * (WORK.length - 1);
+  return base + manual;
+}
+function caption(i) {
+  const it = WORK[(i % WORK.length + WORK.length) % WORK.length];
+  document.getElementById("ring-title").textContent = it.t;
+  document.getElementById("ring-desc").textContent = it.d;
+  document.getElementById("ring-count").textContent = `${WORK.indexOf(it) + 1} / ${WORK.length}`;
+}
+ringHost.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; ringHost.setPointerCapture(e.pointerId); });
+ringHost.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; manual -= dx / 260; });
+ringHost.addEventListener("pointerup", () => { dragging = false; manual = Math.round(ringTarget()) - (ringTarget() - manual); });
+const step = (d) => (manual = Math.round(ringTarget()) + d - (ringTarget() - manual));
+document.getElementById("ring-prev").onclick = () => step(-1);
+document.getElementById("ring-next").onclick = () => step(1);
+ringHost.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); if (e.key === "Enter" && WORK[ringIdx].go) go("oss"); });
+ringHost.addEventListener("click", () => { if (WORK[ringIdx].go && Math.abs(rot - Math.round(rot)) < .08) go("oss"); });
+io.observe(ringHost);
+
+// ── one loop drives all three scenes, only while visible ──
+const timer = new THREE.Timer(); timer.connect(document);
+function loop() {
+  timer.update(); const t = timer.getElapsed();
+  const dialBlock = document.querySelector(".b-dial"), p = progressOf(dialBlock);
+  setStep(Math.min(STEPS.length - 1, Math.floor((p === null ? (t / 3.2) % STEPS.length : p * STEPS.length * .999))));
+  if (visible.get(dialHost)) dial.frame(t);
+  if (visible.get(ringHost)) {
+    rot += (ringTarget() - rot) * (REDUCED ? 1 : .08);
+    ring.rotation.y = -rot * SLICE;
+    const i = ((Math.round(rot) % WORK.length) + WORK.length) % WORK.length;
+    if (i !== ringIdx) { ringIdx = i; caption(i); }
+    panels.forEach((m, k) => { // panels turning away fade into the water
+      let a = Math.abs(((k - rot) % WORK.length + WORK.length) % WORK.length); a = Math.min(a, WORK.length - a);
+      m.material.opacity = 1 - Math.min(a, 1) * (V === "b" ? .85 : .3);
+    });
+    rr.render(rScene, rCam);
+  }
+}
+caption(0);
+rr.setAnimationLoop(loop);
+
+// ── page transition: View Transitions API, same as the site will use ──
+function go(route) {
+  const swap = () => { document.body.dataset.route = route === "oss" ? "oss" : ""; scrollTo(0, 0); };
+  if (!document.startViewTransition || REDUCED) return swap();
+  document.startViewTransition(swap);
+}
+document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(a.dataset.go); }));
+</script>
+</body>
+</html>

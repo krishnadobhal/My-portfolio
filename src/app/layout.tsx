@@ -2,6 +2,7 @@ import { Archivo } from 'next/font/google'
 import "./globals.css";
 import type { Metadata } from "next";
 import { LenisProvider } from "@/components/providers/lenis-provider";
+import { RouteSettled } from "@/components/page-transition";
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -24,6 +25,7 @@ export default function RootLayout({
     <html lang="en" className={archivo.variable}>
       <body className="font-sans">
         <LenisProvider>{children}</LenisProvider>
+        <RouteSettled />
       </body>
     </html>
   );

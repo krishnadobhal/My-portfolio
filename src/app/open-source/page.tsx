@@ -118,7 +118,7 @@ export default function OpenSource() {
   return (
     <div className={styles.page}>
       <Navbar />
-      <main className="relative">
+      <main className="relative" tabIndex={-1}>
         <div aria-hidden="true" className={styles.waterBackdrop}>
           <div className={styles.water} />
         </div>

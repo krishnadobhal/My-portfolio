@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "design/home-options.html"
+        ],
+        "createdAt": "2026-12-03T09:46:50.931Z",
+        "reason": "agent: /open-source --deck-shadow rgb(35 67 77) offset elevation shadow on light aqua notes, copied from the established world"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/home-options.html"
+        ],
+        "createdAt": "2026-12-03T09:46:51.314Z",
+        "reason": "agent: contact content sits in .wrap with page gutter inset; detector measures the full-bleed section"
+      }
+    ]
+  }
+}

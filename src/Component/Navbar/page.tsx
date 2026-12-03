@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "@/components/providers/lenis-provider";
+import { navigate } from "@/components/page-transition";
 
 const LINKS = [
   { label: "Work", id: "work" },
@@ -19,13 +20,13 @@ export default function Navbar() {
 
   const scrollTo = (id: string, href?: string) => {
     if (href) {
-      router.push(href);
+      navigate(router, href);
       setOpen(false);
       return;
     }
     // Off the home page the section isn't here: go home, then to the hash.
     if (pathname !== "/" && id !== "contact") {
-      router.push(id === "top" ? "/" : `/#${id}`);
+      navigate(router, id === "top" ? "/" : `/#${id}`);
       setOpen(false);
       return;
     }

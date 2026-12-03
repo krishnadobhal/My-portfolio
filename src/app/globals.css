@@ -70,6 +70,61 @@
 }
 
 /*
+ * Page transition (see components/page-transition.tsx): the old page shrinks
+ * into a card and lifts away, the new one rises from below and opens out.
+ */
+::view-transition {
+  background: #193640;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-leave 0.9s both;
+    transform-origin: 50% 0;
+  }
+  ::view-transition-new(root) {
+    animation: page-arrive 1.2s both;
+    transform-origin: 50% 0;
+  }
+}
+/* Focus target after a route change (page-transition.tsx); the content itself is the indicator. */
+main:focus {
+  outline: none;
+}
+@keyframes page-leave {
+  0% {
+    transform: none;
+    border-radius: 0;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  50% {
+    transform: scale(0.86);
+    border-radius: 28px;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  100% {
+    transform: translateY(-110%) scale(0.86);
+    border-radius: 28px;
+  }
+}
+@keyframes page-arrive {
+  0%,
+  33% {
+    transform: translateY(110%) scale(0.86);
+    border-radius: 28px;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  66% {
+    transform: scale(0.86);
+    border-radius: 28px;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  100% {
+    transform: none;
+    border-radius: 0;
+  }
+}
+
+/*
  * Typography scale — semantic classes, not raw font-size utilities.
  * Sizes/weights/tracking are lifted from the approved reference design.
  */
@@ -80,6 +135,21 @@
     font-weight: 700;
     line-height: 0.94;
     letter-spacing: -0.035em;
+  }
+  /* Home: two-sentence headings, second sentence set in a softer ink. */
+  .text-hero {
+    font-size: clamp(2.75rem, 6.6vw, 7.25rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .text-section {
+    font-size: clamp(2rem, 3.6vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
   .text-h2 {
     font-size: clamp(1.5rem, 1.1rem + 1.6vw, 1.875rem);
