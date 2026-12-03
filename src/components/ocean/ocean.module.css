@@ -1,0 +1,165 @@
+/* The dive: a fixed layer behind every page. Ported 1:1 from the approved ocean-preview.html. */
+.ocean {
+  --vh: 100lvh;
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background: #7dd3fc; /* surface colour until the page is measured */
+}
+
+.depth {
+  position: absolute;
+  inset: 0 0 auto;
+  will-change: transform;
+}
+
+.ripples {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--vh) * 1.05);
+  background-position: center;
+  background-size: cover;
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
+.rays {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--vh);
+}
+
+.rays i {
+  position: absolute;
+  top: -12%;
+  left: var(--x);
+  width: var(--w);
+  height: 115%;
+  background: linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 0%) 82%);
+  transform-origin: 50% 0;
+  transform: rotate(var(--r));
+  filter: blur(12px);
+  opacity: var(--o, 0.45);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Fixed on screen; --y: offset from mid-screen in viewports. Opacity fades in by depth (JS). */
+.c {
+  position: absolute;
+  left: 0;
+  top: calc(var(--vh) * (0.5 + var(--y)));
+  width: var(--w);
+  color: var(--fill);
+  transform: translateX(var(--x0));
+}
+
+.c svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rtl svg { transform: scaleX(-1); }
+
+.ocean :global(.body) { fill: currentColor; fill-opacity: var(--op); }
+.ocean :global(.line) { fill: none; stroke: currentColor; stroke-opacity: var(--op); stroke-linecap: round; }
+.ocean :global(.detail) { fill: none; stroke: rgb(255 255 255 / 16%); stroke-linecap: round; }
+.far .c svg { filter: blur(1.6px); }
+.mid .c svg { filter: blur(0.4px); }
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.bub {
+  position: absolute;
+  bottom: -24px;
+  left: var(--l);
+  width: var(--s);
+  height: var(--s);
+}
+
+.bub i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 55%);
+  background: radial-gradient(circle at 32% 30%, rgb(255 255 255 / 75%) 0 16%, rgb(255 255 255 / 10%) 42%, transparent 70%);
+}
+
+/* Motion is opt-in: reduced-motion visitors get the still gradient and resting creatures. */
+@media (prefers-reduced-motion: no-preference) {
+  .c { animation: swim var(--dur) linear var(--delay) infinite; }
+  .rtl { animation-direction: reverse; }
+  .bob { animation: bob var(--bob) ease-in-out infinite alternate; }
+  .rays i { animation: sway var(--t) ease-in-out infinite alternate; }
+  .bubbles { display: block; }
+  .bub { animation: rise var(--dur) linear var(--delay) infinite; }
+  .bub i { animation: wobble var(--wob) ease-in-out infinite alternate; }
+  .ocean :global(.bell),
+  .ocean :global(.tent) { transform-box: fill-box; transform-origin: 50% 0; animation: pulse 2.8s ease-in-out infinite alternate; }
+  .ocean :global(.tent) { animation-name: trail; }
+  .ocean :global(.flipper) { transform-box: fill-box; transform-origin: 0 50%; animation: flap 3.4s ease-in-out infinite alternate; }
+  .ocean :global(.lure-glow) { animation: glow 3.6s ease-in-out infinite alternate; }
+}
+
+@keyframes swim { from { transform: translateX(-20vw); } to { transform: translateX(120vw); } }
+@keyframes bob { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+@keyframes sway { to { transform: rotate(calc(var(--r) + 3deg)); } }
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  10%, 75% { opacity: 1; }
+  100% { transform: translateY(calc(var(--vh) * -1 - 40px)); opacity: 0; }
+}
+@keyframes wobble { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes pulse { to { transform: scale(1.06, 0.88); } }
+@keyframes trail { to { transform: skewX(6deg) scaleY(1.05); } }
+@keyframes flap { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes glow { from { opacity: 0.5; } to { opacity: 1; } }
+
+/* Paused by the toggle, or because the tab is hidden. */
+.ocean[data-paused] * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rays i { --o: 0.3; }
+}
+
+@media (max-width: 640px) {
+  .wide { display: none; }
+  .bub:nth-child(n + 8) { display: none; }
+}
+
+/* WCAG 2.2.2: a visible way to stop the ambient motion. */
+.toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border: 1px solid rgb(234 246 248 / 22%);
+  border-radius: 999px;
+  background: rgb(25 54 64 / 88%);
+  color: #eaf6f8;
+  cursor: pointer;
+}
+
+.toggle svg { width: 14px; height: 14px; fill: currentColor; }
+.toggle:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle { display: inline-flex; }
+}

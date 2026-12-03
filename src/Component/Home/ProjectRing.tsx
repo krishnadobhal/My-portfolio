@@ -249,7 +249,7 @@ export function ProjectRing() {
             ))}
           </ol>
         )}
-        <div className={styles.head}>
+        <div className={styles.head} data-ink="dark">
           <h2 id="ring-h" className="text-section">
             Things I&apos;ve built. <span className={styles.soft}>And merged into other people&apos;s.</span>
           </h2>

@@ -37,7 +37,7 @@ function dotField(host: HTMLElement, reduced: boolean) {
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthTest: false,
-    uniforms: { uColor: { value: new THREE.Vector3(0x96, 0x3f, 0x33).divideScalar(255) } /* raw sRGB: ShaderMaterial skips colour conversion */, uSize: { value: 2.6 * renderer.getPixelRatio() } },
+    uniforms: { uColor: { value: new THREE.Vector3(0xef, 0x8a, 0x74).divideScalar(255) } /* raw sRGB: ShaderMaterial skips colour conversion */, uSize: { value: 2.6 * renderer.getPixelRatio() } },
     vertexShader: `attribute float aScale; uniform float uSize;
       void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_PointSize = uSize * aScale; }`,
     fragmentShader: `uniform vec3 uColor;
@@ -207,7 +207,7 @@ export function ExperienceDial() {
 
   return (
     <section ref={block} id="work" className={styles.dial} aria-labelledby="dial-h">
-      <div className={styles.pin}>
+      <div className={styles.pin} data-ink="light">
         <div className={styles.head}>
           <h2 id="dial-h" className="text-section">
             Where I&apos;ve shipped. <span className={styles.soft}>Two teams, six systems.</span>

@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { RouteSettled } from "@/components/page-transition";
+import OceanBackground from "@/components/ocean/OceanBackground";
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -24,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={archivo.variable}>
       <body className="font-sans">
+        <OceanBackground />
         <LenisProvider>{children}</LenisProvider>
         <RouteSettled />
       </body>

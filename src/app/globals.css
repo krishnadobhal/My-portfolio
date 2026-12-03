@@ -188,3 +188,26 @@ main:focus {
     line-height: 1.5;
   }
 }
+/* Depth-aware ink. OceanBackground sets data-ink on each text block from the
+   water behind it; pages map their own colour variables onto these. */
+@layer base {
+  [data-ink] {
+    color: var(--ink);
+  }
+  [data-ink="dark"] {
+    --ink: #193640;
+    --ink-soft: rgb(25 54 64 / 82%);
+    --ink-rule: rgb(25 54 64 / 24%);
+    --ink-accent: #963f33;
+  }
+  [data-ink="light"] {
+    --ink: #eaf6f8;
+    --ink-soft: rgb(234 246 248 / 74%);
+    --ink-rule: rgb(234 246 248 / 20%);
+    --ink-accent: #ef8a74;
+  }
+  /* On the thermocline the soft ink would drop below 3:1, so use the full one. */
+  [data-ink][data-solid] {
+    --ink-soft: var(--ink);
+  }
+}

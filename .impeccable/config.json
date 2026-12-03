@@ -20,6 +20,12 @@
         ],
         "createdAt": "2026-12-03T09:46:51.314Z",
         "reason": "agent: contact content sits in .wrap with page gutter inset; detector measures the full-bleed section"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "wobble",
+        "createdAt": "2026-12-03T13:31:21.541Z",
+        "reason": "agent triage: wobble is a 6px ease-in-out side-to-side bubble drift, no bounce/elastic curve"
       }
     ]
   }

@@ -14,12 +14,24 @@
   min-height: 100vh;
   overflow-x: clip;
   color: var(--deep);
-  background: var(--aqua);
+}
+
+/* Text sitting on the ocean takes its ink from the depth behind it (see OceanBackground). */
+.page [data-ink] {
+  --deep: var(--ink);
+  --deep-soft: var(--ink-soft);
+  --rule: var(--ink-rule);
+  --rust: var(--ink-accent);
 }
 
 .page ::selection {
   background: var(--deep);
   color: var(--aqua);
+}
+
+.page [data-ink="light"] ::selection {
+  background: var(--color-amber);
+  color: #020617;
 }
 
 .page :focus-visible {
@@ -38,15 +50,6 @@
 .page > nav > div {
   max-width: none;
   padding-inline: var(--gutter);
-}
-
-.water {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(rgb(214 231 242 / 28%), rgb(214 231 242 / 28%)),
-    url("./open-source/water-ripples.webp") center / cover;
-  filter: saturate(0.72);
 }
 
 .soft {
@@ -72,9 +75,16 @@
   transform: translateY(-2px);
 }
 .primary {
+  --rust: #963f33;
   background: var(--rust);
   color: var(--note);
   box-shadow: 0 10px 20px -12px rgb(20 19 18 / 45%);
+}
+/* Light surfaces keep dark ink whatever the water does. */
+.ghost,
+.iconBtn {
+  --rule: rgb(25 54 64 / 22%);
+  color: #193640;
 }
 .ghost {
   background: var(--nav-surface);
@@ -184,6 +194,13 @@
 }
 .iconBtn:hover {
   background: var(--note);
+}
+/* The caption stays pinned while the water darkens behind it, so it rides on the same light surface as the arrows. */
+.caption > p,
+.counter {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--nav-surface);
 }
 .counter {
   min-width: 64px;
@@ -384,16 +401,6 @@
 .contact {
   position: relative;
   padding-top: 120px;
-  border-radius: 28px 28px 0 0;
-  background: var(--deep);
-  color: var(--aqua);
-}
-.contact .soft {
-  color: rgb(214 236 238 / 70%);
-}
-.contact ::selection {
-  background: var(--aqua);
-  color: var(--deep);
 }
 .mail {
   display: inline-block;
@@ -424,7 +431,7 @@
   justify-content: space-between;
   margin-top: 120px;
   padding: 22px 0 28px;
-  border-top: 1px solid rgb(214 236 238 / 15%);
+  border-top: 1px solid var(--rule);
 }
 
 @media (max-width: 860px) {

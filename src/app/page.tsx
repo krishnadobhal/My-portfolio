@@ -33,11 +33,10 @@ const ELSEWHERE = [
 export default function Home() {
   return (
     <div className={styles.page}>
-      <div className={styles.water} aria-hidden="true" />
       <Navbar />
 
       <main tabIndex={-1}>
-      <section className={styles.hero} aria-labelledby="hero-h">
+      <section className={styles.hero} aria-labelledby="hero-h" data-ink="dark">
         <Image src={scallop} alt="" className={styles.find} style={{ right: "9%", top: "16%", rotate: "14deg", width: "clamp(56px, 6vw, 96px)" }} />
         <Image src={seaGlass} alt="" className={styles.find} style={{ right: "22%", top: "32%", rotate: "-18deg", width: 54 }} />
         <Image src={starfish} alt="" className={styles.find} style={{ right: "30%", bottom: "26%", rotate: "-8deg", width: 64 }} />
@@ -67,7 +66,7 @@ export default function Home() {
 
       <section className={styles.notesBlock} aria-labelledby="notes-h">
         <div className={styles.wrap}>
-          <h2 id="notes-h" className="text-section">
+          <h2 id="notes-h" className="text-section" data-ink="dark">
             Numbers from production. <span className={styles.soft}>Not from a tutorial.</span>
           </h2>
           <ul className={styles.notes}>
@@ -84,7 +83,7 @@ export default function Home() {
       <ExperienceDial />
 
       <section aria-labelledby="tools-h">
-        <div className={`${styles.wrap} ${styles.tools}`}>
+        <div className={`${styles.wrap} ${styles.tools}`} data-ink="dark">
           <h2 id="tools-h" className="text-section">
             The toolkit. <span className={styles.soft}>What the work above runs on.</span>
           </h2>
@@ -100,7 +99,7 @@ export default function Home() {
       </section>
       </main>
 
-      <footer id="contact" className={styles.contact} aria-labelledby="contact-h">
+      <footer id="contact" className={styles.contact} aria-labelledby="contact-h" data-ink="light">
         <div className={styles.wrap}>
           <h2 id="contact-h" className="text-hero">
             Hiring for backend? <span className={styles.soft}>Let&apos;s talk.</span>

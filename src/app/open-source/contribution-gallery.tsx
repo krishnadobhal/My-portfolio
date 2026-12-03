@@ -119,7 +119,7 @@ export function ContributionGallery({
         {intro}
         {decorations}
         <section className={styles.deck} aria-labelledby="contribution-heading">
-          <div className={styles.header}>
+          <div className={styles.header} data-ink="dark">
             <h2 className="text-label" id="contribution-heading">Merged pull requests</h2>
             <div className={`${styles.progress} text-small`}>
               <span>Scroll to browse <ArrowDown size={14} aria-hidden="true" /></span>

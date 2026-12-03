@@ -9,11 +9,16 @@
   --deck-accent: #963f33;
   --deck-rule: rgb(25 54 64 / 24%);
   --deck-shadow: rgb(35 67 77 / 20%);
-  --water-veil: rgb(214 231 242 / 28%);
   --nav-height: calc(4rem + 1px);
   min-height: 100vh;
   color: var(--deep-blue);
-  background-color: var(--aqua);
+}
+
+/* Text sitting on the ocean takes its ink from the depth behind it (see OceanBackground). */
+.page [data-ink] {
+  --deep-blue: var(--ink);
+  --deck-rule: var(--ink-rule);
+  --deck-accent: var(--ink-accent);
 }
 
 .page > nav {
@@ -31,21 +36,6 @@
 
 .page :focus-visible {
   outline-color: var(--deck-accent);
-}
-
-.waterBackdrop {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0);
-  pointer-events: none;
-}
-
-.water {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(var(--water-veil), var(--water-veil)),
-    url("./water-ripples.webp") center / cover;
-  filter: saturate(0.72);
 }
 
 .gallery {

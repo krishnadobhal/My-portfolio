@@ -119,9 +119,6 @@ export default function OpenSource() {
     <div className={styles.page}>
       <Navbar />
       <main className="relative" tabIndex={-1}>
-        <div aria-hidden="true" className={styles.waterBackdrop}>
-          <div className={styles.water} />
-        </div>
         <ContributionGallery decorations={<BeachFinds />} intro={
           <div className={styles.intro}>
             <h1 className={`${styles.label} text-h3`}>Open Source</h1>
@@ -135,7 +132,7 @@ export default function OpenSource() {
               </picture>
             </div>
             <div className={styles.profileNote}>
-              <p className="text-small">Ten merged pull requests, picked from 40+.</p>
+              <p className="text-small" data-ink="dark">Ten merged pull requests, picked from 40+.</p>
               <a className={`${styles.profileLink} text-label`} href={`${REPO}/krishnadobhal/`}>
                 Full list on GitHub <ArrowUpRight size={15} aria-hidden="true" />
               </a>
