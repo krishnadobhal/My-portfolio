@@ -119,7 +119,7 @@
   height: 400svh;
 }
 .dial {
-  height: 420svh;
+  height: 520svh;
 }
 .pin {
   position: sticky;
@@ -225,42 +225,105 @@
   text-underline-offset: 0.2em;
 }
 
-/* dial */
+/* dial: a ring mostly off the left edge; the numbers sit on it and the wheel turns so the active one is level with the step. */
+.dial3 {
+  --r: clamp(15rem, 26vw, 27rem);
+  --cx: calc(var(--r) * -0.42);
+  --step-angle: 28deg;
+  --dir: -1;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.ring3 {
+  position: absolute;
+  left: calc(var(--cx) - var(--r));
+  top: 50%;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin-top: calc(var(--r) * -1);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+}
+.wheel3 {
+  position: absolute;
+  left: var(--cx);
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(calc(var(--dir) * var(--a) * var(--step-angle)));
+}
+.num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform: rotate(calc(var(--i) * var(--step-angle))) translateX(var(--r));
+}
+.num > span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform-origin: 5px 50%;
+  transform: translate(-5px, -50%) rotate(calc((var(--dir) * var(--a) * -1 - var(--i)) * var(--step-angle)));
+  transition: opacity 0.4s var(--ease);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--deep-soft);
+  opacity: 0.55;
+}
+.num i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease), scale 0.4s var(--ease);
+}
+.numOn > span {
+  color: var(--deep);
+  opacity: 1;
+}
+.numOn i {
+  background: var(--rust);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rust) 30%, transparent);
+  scale: 1.2;
+}
+.dialCount {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  color: var(--deep-soft);
+  font-variant-numeric: tabular-nums;
+}
+.dialCount b {
+  color: var(--deep);
+  font-weight: 600;
+}
 .dialGrid {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(150px, 0.7fr) 1.5fr 1.2fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  margin-left: 27%;
   align-items: center;
   gap: 24px;
   height: 100%;
-  padding: 96px var(--gutter) 40px;
+  padding: 96px var(--gutter) 40px 0;
 }
-.wheel {
-  position: relative;
-  height: 340px;
-  overflow: hidden;
-  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-}
-.reel {
-  --row: 120px;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transition: translate 0.9s var(--ease);
-}
-.reel div {
+.tags {
   display: flex;
-  align-items: center;
-  height: var(--row);
-  font-size: clamp(64px, 8vw, 128px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
 }
-.wheelMeta {
-  display: grid;
-  gap: 4px;
-  margin-top: 8px;
+.tags li {
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--deep-soft);
 }
 .steps {
   position: relative;
@@ -274,7 +337,6 @@
   display: grid;
   align-content: center;
   gap: 14px;
-  transition: opacity 0.6s var(--ease), translate 0.8s var(--ease), filter 0.6s;
 }
 .co {
   color: var(--rust);
@@ -435,27 +497,42 @@
     flex-direction: column;
     align-items: flex-start;
   }
+  .dial3 {
+    --r: 120vw;
+    --step-angle: 17deg;
+    --dir: 1;
+    --arc-y: 250px;
+  }
+  .ring3 {
+    left: calc(50% - var(--r));
+    top: calc(var(--arc-y) - var(--r) * 2);
+    margin-top: 0;
+  }
+  .wheel3 {
+    left: 50%;
+    top: calc(var(--arc-y) - var(--r));
+  }
+  .num {
+    transform: rotate(calc(90deg - var(--i) * var(--step-angle))) translateX(var(--r));
+  }
+  .num > span {
+    flex-direction: column;
+    gap: 8px;
+    transform-origin: 0 0;
+    transform: rotate(-90deg) translate(-50%, -5px);
+  }
+  .dialCount {
+    display: none;
+  }
   .dialGrid {
     grid-template-columns: 1fr;
     align-content: start;
     gap: 8px;
-    padding-top: 196px;
-  }
-  .wheel {
-    height: 130px;
-  }
-  .reel {
-    --row: 64px;
-  }
-  .reel div {
-    height: 64px;
-    font-size: 56px;
+    margin-left: 0;
+    padding: 316px var(--gutter) 40px;
   }
   .steps {
-    height: 210px;
-  }
-  .step[aria-current="false"] {
-    opacity: 0 !important;
+    height: 200px;
   }
   .dots {
     height: 150px;
